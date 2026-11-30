@@ -2,12 +2,12 @@ part of '../../payout.dart';
 
 /// Platform limits applied to payouts.
 final class SettingsLimits implements InttegroValue {
-  final AmountLimits amount;
+  final AmountLimitsByCurrency amount;
 
   const SettingsLimits({required this.amount});
 
   factory SettingsLimits.fromJson(Map<String, Object?> json) => SettingsLimits(
-        amount: AmountLimits.fromJson(
+        amount: AmountLimitsByCurrency.fromJson(
           (json['amount'] as Map).cast<String, Object?>(),
         ),
       );

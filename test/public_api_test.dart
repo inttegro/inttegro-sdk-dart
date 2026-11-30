@@ -460,17 +460,45 @@ void main() {
       'id': 'settings_123',
       'limits': {
         'amount': {
-          'min': {'currency': 'ghs', 'value': 25000},
-          'max': {'currency': 'ghs', 'value': 9999999},
+          'ghs': {
+            'min': {'value': 25000},
+            'max': {'value': 9999999},
+          },
         },
       },
     });
 
     expect(settings.destinations?.ghs, 'fa_123');
     expect(settings.fxEnabled, isTrue);
-    expect(settings.limits.amount.min.value, 25000);
-    expect(settings.limits.amount.max.value, 9999999);
+    expect(settings.limits.amount.ghs.min.value, 25000);
+    expect(settings.limits.amount.ghs.max.value, 9999999);
     expect(settings.toJson()['destinations'], {'ghs': 'fa_123'});
+  });
+
+  test('payout settings requests use closed typed structures', () {
+    const limits = inttegro_payout.SetLimitsRequest(
+      limits: inttegro_payout.LimitsInput(
+        amount: inttegro_payout.AmountLimitsInput(
+          ghs: inttegro_payout.AmountRangeInput(min: 25000, max: 500000),
+        ),
+      ),
+    );
+    const aging = inttegro_payout.SetBTAgingSpecRequest(
+      btAgingSpec: inttegro_payout.BTAgingSpecSelection(
+        id: inttegro_payout.BTAgingSpecId.hourly48,
+      ),
+    );
+
+    expect(limits.toJson(), {
+      'limits': {
+        'amount': {
+          'ghs': {'min': 25000, 'max': 500000},
+        },
+      },
+    });
+    expect(aging.toJson(), {
+      'bt_aging_spec': {'id': 'bt_aging_spec_48_hourly'},
+    });
   });
 
   test('refund settlement is discriminated and contains masked details', () {

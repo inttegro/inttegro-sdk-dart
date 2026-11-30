@@ -1731,6 +1731,28 @@ final class Payouts {
     );
   }
 
+  Future<inttegro_payout.SettingsMutation> setLimits(
+    inttegro_payout.SetLimitsRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final value = await _client._request("POST", "/payouts/set_limits",
+        request.toJson(), options, "payouts.set_limits",
+        field: "settings", authenticated: true);
+    return inttegro_payout.SettingsMutation.fromJson(
+        (value as Map).cast<String, Object?>());
+  }
+
+  Future<inttegro_payout.SettingsMutation> setBTAgingSpec(
+    inttegro_payout.SetBTAgingSpecRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final value = await _client._request("POST", "/payouts/set_bt_aging_spec",
+        request.toJson(), options, "payouts.set_bt_aging_spec",
+        field: "settings", authenticated: true);
+    return inttegro_payout.SettingsMutation.fromJson(
+        (value as Map).cast<String, Object?>());
+  }
+
   /// Get payout settings
   Future<inttegro_payout.SettingsLookup> settings({
     RequestOptions options = const RequestOptions(),
