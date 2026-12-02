@@ -1,6 +1,6 @@
 part of '../inttegro.dart';
 
-const inttegroSdkVersion = '0.13.0';
+const inttegroSdkVersion = '0.14.0';
 
 final class RequestOptions {
   final String? idempotencyKey;

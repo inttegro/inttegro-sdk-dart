@@ -1731,6 +1731,12 @@ final class Payouts {
     );
   }
 
+  /// Updates the inclusive payout amount range for GHS.
+  ///
+  /// Amounts are integral minor units: `25000` represents GHS 250.00. The
+  /// lower bound must not exceed the upper bound, and both values must be
+  /// permitted by the application's operating policy. Returns the effective
+  /// payout settings after the update.
   Future<inttegro_payout.SettingsMutation> setLimits(
     inttegro_payout.SetLimitsRequest request, {
     RequestOptions options = const RequestOptions(),
@@ -1742,6 +1748,12 @@ final class Payouts {
         (value as Map).cast<String, Object?>());
   }
 
+  /// Selects when balance transactions become eligible for future payouts.
+  ///
+  /// Use one of the closed [inttegro_payout.BTAgingSpecId] values. The chosen
+  /// rule must be permitted by the application's operating policy. This does
+  /// not rewrite payouts that have already been created. Returns the effective
+  /// payout settings after the update.
   Future<inttegro_payout.SettingsMutation> setBTAgingSpec(
     inttegro_payout.SetBTAgingSpecRequest request, {
     RequestOptions options = const RequestOptions(),
