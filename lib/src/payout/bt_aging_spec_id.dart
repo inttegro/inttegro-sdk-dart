@@ -7,6 +7,7 @@ part of '../../payout.dart';
 final class BTAgingSpecId implements InttegroValue {
   final String value;
   const BTAgingSpecId._(this.value);
+
   /// Makes balance transactions eligible immediately.
   static const immediate = BTAgingSpecId._('bt_aging_spec_immediate');
 
