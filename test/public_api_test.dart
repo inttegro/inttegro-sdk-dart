@@ -8,7 +8,9 @@ import 'package:inttegro/balance_transaction.dart'
     as inttegro_balance_transaction;
 import 'package:inttegro/customer.dart' as inttegro_customer;
 import 'package:inttegro/children_policy.dart' as inttegro_children_policy;
+import 'package:inttegro/coupon.dart' as inttegro_coupon;
 import 'package:inttegro/financial_account.dart' as financial_account;
+import 'package:inttegro/discount.dart' as inttegro_discount;
 import 'package:inttegro/money.dart' as inttegro_money;
 import 'package:inttegro/otp.dart' as inttegro_otp;
 import 'package:inttegro/operating_policy.dart' as inttegro_operating_policy;
@@ -16,6 +18,7 @@ import 'package:inttegro/payment.dart' as inttegro_payment;
 import 'package:inttegro/payment_method.dart' as inttegro_payment_method;
 import 'package:inttegro/payout.dart' as inttegro_payout;
 import 'package:inttegro/product.dart' as inttegro_product;
+import 'package:inttegro/promotion.dart' as inttegro_promotion;
 import 'package:inttegro/purchase_intent.dart' as inttegro_purchase_intent;
 import 'package:inttegro/refund.dart' as inttegro_refund;
 import 'package:test/test.dart';
@@ -46,13 +49,54 @@ void main() {
     final client = Client(apiKey: 'sk_test_example');
     expect(client.orders, isA<Orders>());
     expect(client.childrenPolicies, isA<ChildrenPolicies>());
+    expect(client.coupons, isA<Coupons>());
+    expect(client.discounts, isA<Discounts>());
     expect(client.operatingPolicies, isA<OperatingPolicies>());
+    expect(client.promotions, isA<Promotions>());
     expect(
         const inttegro_money.AmountParams(
                 currency: inttegro_money.Currency.ghs, value: 5000)
             .value,
         5000);
     client.close();
+  });
+
+  test('offer requests preserve typed wire shapes', () {
+    const profile = inttegro_coupon.OfferProfile(name: 'Launch offer');
+    const coupon = inttegro_coupon.CreateRequest(
+      code: 'WELCOME10',
+      profile: profile,
+      benefits: [inttegro_coupon.PercentOffBenefitParams('10')],
+      promoDefaults: inttegro_coupon.PromoDefaults(durationValue: 30),
+    );
+    const discount = inttegro_discount.CreateRequest(
+      profile: profile,
+      conditions: [],
+      appliesTo: [inttegro_discount.AppliesTo('order')],
+      benefit: inttegro_discount.PercentOffBenefitParams('15'),
+    );
+    final promotion = inttegro_promotion.CreateRequest(
+      type: inttegro_promotion.TargetType.coupon,
+      profile: profile,
+      schedule: inttegro_promotion.ScheduleParams(
+        startsAt: DateTime.utc(2026, 12, 4),
+        visibility: inttegro_promotion.Visibility.publicVisibility,
+      ),
+      activation: const inttegro_promotion.Activation(
+        mode: inttegro_promotion.ActivationMode.automatic,
+      ),
+      priority: 10,
+      coupon: const inttegro_promotion.TargetReference(id: 'co_123'),
+    );
+
+    expect(coupon.toJson()['promo_defaults'], {
+      'duration': {'value': 30, 'unit': 'day'},
+    });
+    expect(discount.toJson()['applies_to'], [
+      {'type': 'order'},
+    ]);
+    expect(promotion.toJson()['type'], 'coupon');
+    expect(promotion.toJson()['coupon'], {'id': 'co_123'});
   });
 
   test('app requests accept named and inline operating policies', () {

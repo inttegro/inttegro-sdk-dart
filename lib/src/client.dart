@@ -239,11 +239,13 @@ final class Client {
   late final Balances balances = Balances._(this);
   late final Broadcasts broadcasts = Broadcasts._(this);
   late final Chimes chimes = Chimes._(this);
+  late final Coupons coupons = Coupons._(this);
   late final Customers customers = Customers._(this);
   late final ChildrenPolicies childrenPolicies = ChildrenPolicies._(this);
   late final FileLinks fileLinks = FileLinks._(this);
   late final FileReferences fileReferences = FileReferences._(this);
   late final Files files = Files._(this);
+  late final Discounts discounts = Discounts._(this);
   late final FinancialAccounts financialAccounts = FinancialAccounts._(this);
   late final Keys keys = Keys._(this);
   late final MessageTemplates messageTemplates = MessageTemplates._(this);
@@ -254,6 +256,7 @@ final class Client {
   late final Payouts payouts = Payouts._(this);
   late final Prices prices = Prices._(this);
   late final Products products = Products._(this);
+  late final Promotions promotions = Promotions._(this);
   late final PurchaseIntents purchaseIntents = PurchaseIntents._(this);
   late final Refunds refunds = Refunds._(this);
   late final Schedules schedules = Schedules._(this);

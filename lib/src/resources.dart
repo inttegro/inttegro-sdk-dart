@@ -446,6 +446,81 @@ final class Chimes {
 }
 
 /// Operations for Inttegro customers.
+final class Coupons {
+  final Client _client;
+  const Coupons._(this._client);
+
+  Future<inttegro_coupon.Coupon> create(
+    inttegro_coupon.CreateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _write('/coupons/create', 'coupons.create', request, options);
+
+  Future<inttegro_coupon.Coupon> lookup(
+    inttegro_coupon.LookupRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _read('/coupons/lookup', 'coupons.lookup', request, options);
+
+  Future<inttegro_coupon.Coupon> update(
+    inttegro_coupon.UpdateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _write('/coupons/update', 'coupons.update', request, options);
+
+  Future<inttegro_coupon.Page> page(
+    inttegro_coupon.PageRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final value = await _client._request(
+      'POST',
+      '/coupons/page',
+      request.toJson(),
+      options,
+      'coupons.page',
+      field: 'page',
+      authenticated: true,
+    );
+    return inttegro_coupon.Page.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+
+  Future<inttegro_coupon.Coupon> archive(
+    inttegro_coupon.ActionRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _write('/coupons/archive', 'coupons.archive', request, options);
+
+  Future<inttegro_coupon.Coupon> _read(
+    String path,
+    String operation,
+    InttegroValue request,
+    RequestOptions options,
+  ) async {
+    final value = await _client._request(
+      'POST',
+      path,
+      request.toJson(),
+      options,
+      operation,
+      field: 'coupon',
+      authenticated: true,
+    );
+    return inttegro_coupon.Coupon.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+
+  Future<inttegro_coupon.Coupon> _write(
+    String path,
+    String operation,
+    InttegroValue request,
+    RequestOptions options,
+  ) =>
+      _read(path, operation, request, options);
+}
+
 final class Customers {
   final Client _client;
   const Customers._(this._client);
@@ -648,6 +723,73 @@ final class FileReferences {
 }
 
 /// Operations for Inttegro files.
+final class Discounts {
+  final Client _client;
+  const Discounts._(this._client);
+
+  Future<inttegro_discount.Discount> create(
+    inttegro_discount.CreateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/discounts/create', 'discounts.create', request, options);
+
+  Future<inttegro_discount.Discount> lookup(
+    inttegro_discount.LookupRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/discounts/lookup', 'discounts.lookup', request, options);
+
+  Future<inttegro_discount.Discount> update(
+    inttegro_discount.UpdateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/discounts/update', 'discounts.update', request, options);
+
+  Future<inttegro_discount.Page> page(
+    inttegro_discount.PageRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final value = await _client._request(
+      'POST',
+      '/discounts/page',
+      request.toJson(),
+      options,
+      'discounts.page',
+      field: 'page',
+      authenticated: true,
+    );
+    return inttegro_discount.Page.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+
+  Future<inttegro_discount.Discount> archive(
+    inttegro_discount.ActionRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/discounts/archive', 'discounts.archive', request, options);
+
+  Future<inttegro_discount.Discount> _resource(
+    String path,
+    String operation,
+    InttegroValue request,
+    RequestOptions options,
+  ) async {
+    final value = await _client._request(
+      'POST',
+      path,
+      request.toJson(),
+      options,
+      operation,
+      field: 'discount',
+      authenticated: true,
+    );
+    return inttegro_discount.Discount.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+}
+
 final class Files {
   final Client _client;
   const Files._(this._client);
@@ -2172,6 +2314,96 @@ final class Products {
 }
 
 /// Operations for Inttegro purchase intents.
+final class Promotions {
+  final Client _client;
+  const Promotions._(this._client);
+
+  Future<inttegro_promotion.Promotion> create(
+    inttegro_promotion.CreateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/create', 'promos.create', request, options);
+
+  Future<inttegro_promotion.Promotion> lookup(
+    inttegro_promotion.LookupRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/lookup', 'promos.lookup', request, options);
+
+  Future<inttegro_promotion.Promotion> update(
+    inttegro_promotion.UpdateRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/update', 'promos.update', request, options);
+
+  Future<inttegro_promotion.Page> page(
+    inttegro_promotion.PageRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) async {
+    final value = await _client._request(
+      'POST',
+      '/promos/page',
+      request.toJson(),
+      options,
+      'promos.page',
+      field: 'page',
+      authenticated: true,
+    );
+    return inttegro_promotion.Page.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+
+  Future<inttegro_promotion.Promotion> activate(
+    inttegro_promotion.ActionRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/activate', 'promos.activate', request, options);
+
+  Future<inttegro_promotion.Promotion> deactivate(
+    inttegro_promotion.ActionRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/deactivate', 'promos.deactivate', request, options);
+
+  Future<inttegro_promotion.Promotion> adjustSchedule(
+    inttegro_promotion.AdjustScheduleRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource(
+        '/promos/adjust_schedule',
+        'promos.adjust_schedule',
+        request,
+        options,
+      );
+
+  Future<inttegro_promotion.Promotion> archive(
+    inttegro_promotion.ActionRequest request, {
+    RequestOptions options = const RequestOptions(),
+  }) =>
+      _resource('/promos/archive', 'promos.archive', request, options);
+
+  Future<inttegro_promotion.Promotion> _resource(
+    String path,
+    String operation,
+    InttegroValue request,
+    RequestOptions options,
+  ) async {
+    final value = await _client._request(
+      'POST',
+      path,
+      request.toJson(),
+      options,
+      operation,
+      field: 'promo',
+      authenticated: true,
+    );
+    return inttegro_promotion.Promotion.fromJson(
+      (value as Map).cast<String, Object?>(),
+    );
+  }
+}
+
 final class PurchaseIntents {
   final Client _client;
   const PurchaseIntents._(this._client);
