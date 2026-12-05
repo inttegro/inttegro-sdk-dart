@@ -18,7 +18,6 @@ final class BalanceTransaction implements InttegroValue {
   final DateTime? paidAt;
   final String? paymentId;
   final String? payoutId;
-  final inttegro_payout.PaymentConfiguration? payoutConfiguration;
   final String? refundId;
   final Type type;
   const BalanceTransaction({
@@ -35,7 +34,6 @@ final class BalanceTransaction implements InttegroValue {
     this.paidAt,
     this.paymentId,
     this.payoutId,
-    this.payoutConfiguration,
     this.refundId,
     required this.type,
   });
@@ -85,11 +83,6 @@ final class BalanceTransaction implements InttegroValue {
             json["payment_id"] == null ? null : json["payment_id"] as String,
         payoutId:
             json["payout_id"] == null ? null : json["payout_id"] as String,
-        payoutConfiguration: json["payout_configuration"] == null
-            ? null
-            : inttegro_payout.PaymentConfiguration.fromJson(
-                (json["payout_configuration"] as Map).cast<String, Object?>(),
-              ),
         refundId:
             json["refund_id"] == null ? null : json["refund_id"] as String,
         type: Type.fromJson(json["type"]),
@@ -110,8 +103,6 @@ final class BalanceTransaction implements InttegroValue {
         if (paidAt != null) "paid_at": encodeValue(paidAt),
         if (paymentId != null) "payment_id": encodeValue(paymentId),
         if (payoutId != null) "payout_id": encodeValue(payoutId),
-        if (payoutConfiguration != null)
-          "payout_configuration": encodeValue(payoutConfiguration),
         if (refundId != null) "refund_id": encodeValue(refundId),
         "type": encodeValue(type),
       };
