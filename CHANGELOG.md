@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+- Breaking: aligned balance-transaction models to the public contract, including payment amount partitions.
+
 ## 0.15.0
 
 - Added typed coupon, discount, and promotion resources covering their complete

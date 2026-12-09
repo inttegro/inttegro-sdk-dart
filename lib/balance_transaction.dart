@@ -5,7 +5,6 @@
 library;
 
 import 'src/serialization.dart';
-import 'payout.dart' as inttegro_payout;
 
 part 'src/balance_transaction/allocation.dart';
 part 'src/balance_transaction/allocation_status.dart';

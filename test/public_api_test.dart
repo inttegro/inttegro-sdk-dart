@@ -389,7 +389,13 @@ void main() {
       'type': 'payment',
       'payment_id': 'py_1',
       'order_id': 'or_1',
-      'amount': {'currency': 'ghs', 'value': 2500},
+      'amount': {
+        'available': 1500,
+        'currency': 'ghs',
+        'pending': 1000,
+        'spent': 0,
+        'value': 2500,
+      },
       'available_amount': {'currency': 'ghs', 'value': 1500},
       'pending_amount': {'currency': 'ghs', 'value': 1000},
       'spent_amount': {'currency': 'ghs', 'value': 0},
@@ -410,6 +416,8 @@ void main() {
     });
 
     expect(transaction.availableAmount?.value, 1500);
+    expect(transaction.amount.available, 1500);
+    expect(transaction.amount.spent, 0);
     expect(transaction.allocations?.single.type,
         inttegro_balance_transaction.AllocationType.payout);
     expect(transaction.allocations?.single.payout?.id, 'po_1');
